@@ -12,12 +12,8 @@ Here those declarations use the predicates from Target.lean. The final
 application uses the same four-dimensional example as the upstream `result`.
 -/
 
-open Classical
+open Classical SimpleGraph
 open NguyenTanUnitaryCayleyTarget (IsFrobenius unitaryCayley IsHomogeneousSet IsPrimeGraph)
-
-namespace NguyenTanUnitaryCayleyDisproof
-
-open SimpleGraph
 
 private theorem zeroEigenvalue_iff {V : Type*} [Fintype V] (G : SimpleGraph V) :
     (∃ v : V → ℂ, v ≠ 0 ∧ (G.adjMatrix ℂ).mulVec v = 0) ↔
@@ -54,15 +50,18 @@ private lemma bit_third (a b c : (ZMod 2)) (hab : a ≠ b) (hbc : b ≠ c) : a =
   rw [bit_step] at hab hbc
   simpa [hab, CharTwo.add_cancel_right] using hbc.symm
 
-variable {ι : Type*} [DecidableEq ι] [Fintype ι]
-
-private lemma flip_adj (x : ι → (ZMod 2)) (i : ι) : (cube ι).Adj x ((fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x i) := by
+private lemma flip_adj {ι : Type*} [DecidableEq ι] [Fintype ι]
+    (x : ι → (ZMod 2)) (i : ι) :
+    (cube ι).Adj x ((fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x i) := by
   rw [cube_adj]
   refine ⟨i, ?_, ?_⟩
   · simp []
   · intro j hj; simp [hj]
 
-private lemma adj_iff_flip (x y : ι → (ZMod 2)) : (cube ι).Adj x y ↔ ∃ i, y = (fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x i := by
+private lemma adj_iff_flip {ι : Type*} [DecidableEq ι] [Fintype ι]
+    (x y : ι → (ZMod 2)) :
+    (cube ι).Adj x y ↔
+      ∃ i, y = (fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x i := by
   rw [cube_adj]
   constructor
   · rintro ⟨i, hi, h⟩
@@ -71,7 +70,7 @@ private lemma adj_iff_flip (x y : ι → (ZMod 2)) : (cube ι).Adj x y ↔ ∃ i
     exact ⟨(bit_step _ _).mp hi, fun j hj => (h j hj).symm⟩
   · rintro ⟨i, rfl⟩; exact (cube_adj _ _).mp (flip_adj x i)
 
-private lemma cube_triangle_free (x y z : ι → (ZMod 2)) (hxy : (cube ι).Adj x y)
+private lemma cube_triangle_free {ι : Type*} [Fintype ι] (x y z : ι → (ZMod 2)) (hxy : (cube ι).Adj x y)
     (hyz : (cube ι).Adj y z) : ¬ (cube ι).Adj x z := by
   rw [cube_adj] at hxy hyz ⊢
   rintro ⟨k, hk, hrest⟩
@@ -91,7 +90,7 @@ private lemma cube_triangle_free (x y z : ι → (ZMod 2)) (hxy : (cube ι).Adj 
     have hjk : j = k := Decidable.of_not_not (fun h => hne_j (hrest j h))
     exact hij (hik.trans hjk.symm)
 
-private lemma coordinate_connected (G : SimpleGraph (ι → (ZMod 2)))
+private lemma coordinate_connected {ι : Type*} [DecidableEq ι] [Fintype ι] (G : SimpleGraph (ι → (ZMod 2)))
     (hstep : ∀ x i, G.Reachable x ((fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x i)) : G.Connected := by
   classical
   let e : Bool ≃ ZMod 2 := finTwoEquiv.symm.trans (ZMod.finEquiv 2).toEquiv
@@ -111,22 +110,22 @@ private lemma coordinate_connected (G : SimpleGraph (ι → (ZMod 2)))
   have hh := D5.S3.Combinatorics.Hamming.InducedSubcubes.invariant_of_toggles g hg (fun i => e.symm (x i)) (fun i => e.symm (y i))
   simpa only [g, lift, Equiv.apply_symm_apply] using hh
 
-private lemma cube_connected : (cube ι).Connected :=
+private lemma cube_connected {ι : Type*} [DecidableEq ι] [Fintype ι] : (cube ι).Connected :=
   coordinate_connected _ (fun x i => (flip_adj x i).reachable)
 
-end NguyenTanUnitaryCayleyDisproof
-
-namespace NguyenTanUnitaryCayleyDisproof
-variable (G : Type) [CommGroup G]
-private noncomputable instance groupAlgebraFintype [Fintype G] : Fintype (MonoidAlgebra (ZMod 2) G) := by
+private noncomputable instance groupAlgebraFintype (G : Type) [Fintype G] :
+    Fintype (MonoidAlgebra (ZMod 2) G) := by
   classical
   exact Fintype.ofEquiv (G →₀ (ZMod 2)) MonoidAlgebra.coeffEquiv.symm
-private noncomputable def coeffEquiv [Fintype G] : MonoidAlgebra (ZMod 2) G ≃ (G → (ZMod 2)) :=
+
+private noncomputable def coeffEquiv (G : Type) [Fintype G] : MonoidAlgebra (ZMod 2) G ≃ (G → (ZMod 2)) :=
   MonoidAlgebra.coeffEquiv.trans Finsupp.equivFunOnFinite
 
-private noncomputable def basisSubgroup : Subgroup (MonoidAlgebra (ZMod 2) G)ˣ := ((MonoidAlgebra.of (ZMod 2) G).toHomUnits).range
+private noncomputable def basisSubgroup (G : Type) [CommGroup G] :
+    Subgroup (MonoidAlgebra (ZMod 2) G)ˣ :=
+  ((MonoidAlgebra.of (ZMod 2) G).toHomUnits).range
 
-private lemma ring_frobenius : IsFrobenius (MonoidAlgebra (ZMod 2) G) := by
+private lemma ring_frobenius (G : Type) [CommGroup G] : IsFrobenius (MonoidAlgebra (ZMod 2) G) := by
   refine ⟨2, ?_, (Finsupp.applyAddHom (1 : G)).comp MonoidAlgebra.coeffAddEquiv.toAddMonoidHom, ?_⟩
   · have h : (2 : ZMod 2) = 0 := CharTwo.two_eq_zero
     simpa only [map_ofNat, map_zero, Nat.cast_ofNat] using congrArg (MonoidAlgebra.singleOneRingHom (R := (ZMod 2)) (M := G)) h
@@ -140,16 +139,11 @@ private lemma ring_frobenius : IsFrobenius (MonoidAlgebra (ZMod 2) G) := by
     rw [MonoidAlgebra.coeff_single_mul_apply] at h
     simpa only [inv_inv, mul_one, one_mul, MonoidAlgebra.coeff_zero, Finsupp.zero_apply] using h
 
-private lemma minus_one_mem : (-1 : (MonoidAlgebra (ZMod 2) G)ˣ) ∈ basisSubgroup G := by
+private lemma minus_one_mem (G : Type) [CommGroup G] : (-1 : (MonoidAlgebra (ZMod 2) G)ˣ) ∈ basisSubgroup G := by
   have hn : (-1 : MonoidAlgebra (ZMod 2) G) = 1 := ZModModule.neg_eq_self 1
   have hu : (-1 : (MonoidAlgebra (ZMod 2) G)ˣ) = 1 := Units.ext hn
   rw [hu]
   exact (basisSubgroup G).one_mem
-
-end NguyenTanUnitaryCayleyDisproof
-
-namespace NguyenTanUnitaryCayleyDisproof
-open SimpleGraph
 
 private lemma prime_of_triangle_free_twin_free {V : Type*} [Fintype V] (G : SimpleGraph V)
     (hconn : G.Connected)
@@ -187,8 +181,7 @@ private lemma prime_of_triangle_free_twin_free {V : Type*} [Fintype V] (G : Simp
     · exact iff_of_true (hall x hx) (hall y hy)
     · exact iff_of_false (hnone x hx) (hnone y hy)
 
-variable {ι : Type*} [DecidableEq ι] [Fintype ι]
-private lemma two_others (hc : 3 ≤ Fintype.card ι) (i : ι) :
+private lemma two_others {ι : Type*} [DecidableEq ι] [Fintype ι] (hc : 3 ≤ Fintype.card ι) (i : ι) :
     ∃ j k : ι, j ≠ i ∧ k ≠ i ∧ j ≠ k := by
   have hcard : 1 < (Finset.univ.erase i).card := by
     rw [Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ]
@@ -196,7 +189,7 @@ private lemma two_others (hc : 3 ≤ Fintype.card ι) (i : ι) :
   obtain ⟨j, hj, k, hk, hjk⟩ := Finset.one_lt_card.mp hcard
   exact ⟨j, k, (Finset.mem_erase.mp hj).1, (Finset.mem_erase.mp hk).1, hjk⟩
 
-private lemma cube_twin_free (hc : 3 ≤ Fintype.card ι) (x y : ι → (ZMod 2))
+private lemma cube_twin_free {ι : Type*} [DecidableEq ι] [Fintype ι] (hc : 3 ≤ Fintype.card ι) (x y : ι → (ZMod 2))
     (ht : ∀ z, (cube ι).Adj z x ↔ (cube ι).Adj z y) : x = y := by
   by_contra hxy
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hxy
@@ -216,16 +209,10 @@ private lemma cube_twin_free (hc : 3 ≤ Fintype.card ι) (x y : ι → (ZMod 2)
     exact hi (by simpa [(Ne.symm hji)] using hr i hil)
   exact diff k hki (by simpa [(Ne.symm hjk)] using hr k (by rwa [← hil]))
 
-private lemma cube_prime (hc : 3 ≤ Fintype.card ι) : IsPrimeGraph (cube ι) :=
+private lemma cube_prime {ι : Type*} [DecidableEq ι] [Fintype ι] (hc : 3 ≤ Fintype.card ι) : IsPrimeGraph (cube ι) :=
   prime_of_triangle_free_twin_free _ cube_connected cube_triangle_free (cube_twin_free hc)
 
-end NguyenTanUnitaryCayleyDisproof
-
-namespace NguyenTanUnitaryCayleyDisproof
-open SimpleGraph
-variable {ι : Type*} [DecidableEq ι] [Fintype ι]
-
-private lemma compl_adj_of_two_differences {x y : ι → (ZMod 2)} {i j : ι} (hij : i ≠ j)
+private lemma compl_adj_of_two_differences {ι : Type*} [Fintype ι] {x y : ι → (ZMod 2)} {i j : ι} (hij : i ≠ j)
     (hi : x i ≠ y i) (hj : x j ≠ y j) : (cube ι)ᶜ.Adj x y := by
   simp only [SimpleGraph.compl_adj, cube_adj]
   refine ⟨fun h => hi (congrFun h i), ?_⟩
@@ -234,7 +221,7 @@ private lemma compl_adj_of_two_differences {x y : ι → (ZMod 2)} {i j : ι} (h
   have hjk : j = k := Decidable.of_not_not (fun h => hj (hr j h))
   exact hij (hik.trans hjk.symm)
 
-private lemma cube_complement_connected (hc : 3 ≤ Fintype.card ι) : (cube ι)ᶜ.Connected := by
+private lemma cube_complement_connected {ι : Type*} [DecidableEq ι] [Fintype ι] (hc : 3 ≤ Fintype.card ι) : (cube ι)ᶜ.Connected := by
   apply coordinate_connected
   intro x i
   obtain ⟨j, k, hji, hki, hjk⟩ := two_others hc i
@@ -248,11 +235,6 @@ private lemma cube_complement_connected (hc : 3 ≤ Fintype.card ι) : (cube ι)
     · simp [w, hjk, hji]
     · simp [w, Ne.symm hjk, hki]
   exact hxw.reachable.trans hwy.reachable
-end NguyenTanUnitaryCayleyDisproof
-
-namespace NguyenTanUnitaryCayleyDisproof
-open SimpleGraph
-variable (G : Type) [CommGroup G] [Fintype G] [DecidableEq G]
 
 private lemma bit_sub_one (a b : (ZMod 2)) : a - b = 1 ↔ a ≠ b := by
   constructor
@@ -263,7 +245,7 @@ private lemma bit_sub_one (a b : (ZMod 2)) : a - b = 1 ↔ a ≠ b := by
     rw [(bit_step a b).mp h, CharTwo.sub_eq_add, ← add_assoc,
       CharTwo.add_self_eq_zero, zero_add]
 
-private lemma difference_iff (a b : MonoidAlgebra (ZMod 2) G) :
+private lemma difference_iff (G : Type) [CommGroup G] [Fintype G] [DecidableEq G] (a b : MonoidAlgebra (ZMod 2) G) :
     (∃ g, a - b = MonoidAlgebra.single g 1) ↔
       (cube G).Adj (coeffEquiv G a) (coeffEquiv G b) := by
   rw [cube_adj]
@@ -299,7 +281,7 @@ private lemma unitary_cayley_as_add_cayley (R : Type*) [CommRing R] (U : Subgrou
     · exact ⟨hne, Or.inr ⟨u, hu, sub_eq_iff_eq_add.mpr (h.symm.trans (add_comm _ _))⟩⟩
     · exact ⟨hne, Or.inl ⟨u, hu, sub_eq_iff_eq_add.mpr (h.trans (add_comm _ _))⟩⟩
 
-private lemma cayley_adj_iff (a b : MonoidAlgebra (ZMod 2) G) :
+private lemma cayley_adj_iff (G : Type) [CommGroup G] [Fintype G] [DecidableEq G] (a b : MonoidAlgebra (ZMod 2) G) :
     (unitaryCayley (MonoidAlgebra (ZMod 2) G) (basisSubgroup G)).Adj a b ↔
       (cube G).Adj (coeffEquiv G a) (coeffEquiv G b) := by
   rw [unitary_cayley_as_add_cayley, SimpleGraph.addCayley_adj']
@@ -317,27 +299,20 @@ private lemma cayley_adj_iff (a b : MonoidAlgebra (ZMod 2) G) :
     subst b
     exact (cube G).loopless.irrefl _ h
 
-private noncomputable def cayleyIso :
+private noncomputable def cayleyIso (G : Type) [CommGroup G] [Fintype G] [DecidableEq G] :
     unitaryCayley (MonoidAlgebra (ZMod 2) G) (basisSubgroup G) ≃g cube G where
   toEquiv := coeffEquiv G
   map_rel_iff' := by intro a b; exact (cayley_adj_iff G a b).symm
 
-end NguyenTanUnitaryCayleyDisproof
-
-namespace NguyenTanUnitaryCayleyDisproof
-open Classical
-open SimpleGraph
-variable {ι : Type*} [DecidableEq ι] [Fintype ι]
-
-private def character (s : Finset ι) (x : ι → (ZMod 2)) : ℂ := ∏ i ∈ s, D5.S3.VertexAlgebra.LatticeTwistedGroundRealization.SignQuotient.complexSign (x i)
+private def character {ι : Type*} (s : Finset ι) (x : ι → (ZMod 2)) : ℂ :=
+  ∏ i ∈ s, D5.S3.VertexAlgebra.LatticeTwistedGroundRealization.SignQuotient.complexSign (x i)
 
 private lemma sign_step (a : (ZMod 2)) : D5.S3.VertexAlgebra.LatticeTwistedGroundRealization.SignQuotient.complexSign (a + 1) = -D5.S3.VertexAlgebra.LatticeTwistedGroundRealization.SignQuotient.complexSign a := by
   rw [D5.S3.VertexAlgebra.LatticeTwistedGroundRealization.SignQuotient.complexSign_add,
     D5.S3.VertexAlgebra.LatticeTwistedGroundRealization.sign_one]
   ring
 
-omit [Fintype ι] in
-private lemma character_flip (s : Finset ι) (x : ι → (ZMod 2)) (i : ι) :
+private lemma character_flip {ι : Type*} [DecidableEq ι] (s : Finset ι) (x : ι → (ZMod 2)) (i : ι) :
     character s ((fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x i) = if i ∈ s then -character s x else character s x := by
   by_cases hi : i ∈ s
   · rw [ite_eq_left hi]
@@ -355,20 +330,19 @@ private lemma character_flip (s : Finset ι) (x : ι → (ZMod 2)) (i : ι) :
     rw [Function.comp_update]
     exact Finset.prod_update_of_notMem hi _ _
 
-omit [Fintype ι] in
-private lemma flip_injective (x : ι → (ZMod 2)) : Function.Injective ((fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x) := by
+private lemma flip_injective {ι : Type*} [DecidableEq ι] (x : ι → (ZMod 2)) : Function.Injective ((fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x) := by
   intro i j h
   rcases Function.update_eq_update_iff.mp h with he | he
   · exact he.1
   · exact False.elim ((by simp : x i + 1 ≠ x i) he.1)
 
-private lemma cube_neighbors (x : ι → (ZMod 2)) :
+private lemma cube_neighbors {ι : Type*} [DecidableEq ι] [Fintype ι] (x : ι → (ZMod 2)) :
     (cube ι).neighborFinset x = Finset.univ.image ((fun (x : ι → ZMod 2) (i : ι) => Function.update x i (x i + 1)) x) := by
   classical
   ext y
   simp [SimpleGraph.mem_neighborFinset, adj_iff_flip, eq_comm]
 
-private lemma character_mulVec (s : Finset ι) (x : ι → (ZMod 2)) :
+private lemma character_mulVec {ι : Type*} [DecidableEq ι] [Fintype ι] (s : Finset ι) (x : ι → (ZMod 2)) :
     ((cube ι).adjMatrix ℂ).mulVec (character s) x =
       ((Fintype.card ι : ℂ) - 2 * (s.card : ℂ)) * character s x := by
   classical
@@ -382,7 +356,7 @@ private lemma character_mulVec (s : Finset ι) (x : ι → (ZMod 2)) :
   push_cast [hc]
   ring
 
-private lemma cube_zero_eigenvalue (heven : Even (Fintype.card ι)) :
+private lemma cube_zero_eigenvalue {ι : Type*} [DecidableEq ι] [Fintype ι] (heven : Even (Fintype.card ι)) :
     Module.End.HasEigenvalue ((cube ι).adjMatrix ℂ).mulVecLin (0 : ℂ) := by
   classical
   apply (zeroEigenvalue_iff _).mp
@@ -423,11 +397,6 @@ private lemma zero_eigenvalue_of_iso {V W : Type*} [Fintype V] [Fintype W]
     change (if G.Adj a b then (1 : ℂ) else 0) * v (e b) =
       (if H.Adj (e a) (e b) then (1 : ℂ) else 0) * v (e b)
     rw [e.map_adj_iff]
-
-end NguyenTanUnitaryCayleyDisproof
-
-namespace NguyenTanUnitaryCayleyDisproof
-open SimpleGraph
 
 private lemma prime_of_iso {V W : Type*} [Fintype V] [Fintype W]
     {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H)
@@ -495,8 +464,6 @@ private lemma even_cyclic_family (d : ℕ) [NeZero d] (hd : 4 ≤ d) (he : Even 
   · simpa using (show 3 ≤ d by omega)
   · simpa using he
 
-end NguyenTanUnitaryCayleyDisproof
-
 /-- The four-dimensional binary cube refutes the equivalence in Question 4.17. -/
 theorem wishpool_solution : ¬ wishpool_target_prop := by
   classical
@@ -504,6 +471,6 @@ theorem wishpool_solution : ¬ wishpool_target_prop := by
   letI : Fact (1 < (2 : ℕ)) := ⟨by decide⟩
   letI : Nontrivial (MonoidAlgebra (ZMod 2) (Multiplicative (ZMod 4))) := inferInstance
   obtain ⟨hf, hm, hc, hac, hp, hz⟩ :=
-    NguyenTanUnitaryCayleyDisproof.even_cyclic_family 4 (by decide) (by decide)
+    even_cyclic_family 4 (by decide) (by decide)
   exact (h _ hf _ hm hc hac).mp hp
-    ((NguyenTanUnitaryCayleyDisproof.zeroEigenvalue_iff _).mpr hz)
+    ((zeroEigenvalue_iff _).mpr hz)
