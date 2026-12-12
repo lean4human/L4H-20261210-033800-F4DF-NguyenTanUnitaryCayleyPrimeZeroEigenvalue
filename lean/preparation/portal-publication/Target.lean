@@ -24,6 +24,6 @@ def NguyenTanUnitaryCayleyTarget.HasZeroEigenvalue {V : Type*} [Fintype V] (G : 
 
 /-- Question 4.17 in affirmative form. -/
 def wishpool_target_prop : Prop :=
-  ∀ (R : Type) [CommRing R] [Fintype R], NguyenTanUnitaryCayleyTarget.IsFrobenius R →
+  ∀ (R : Type) [CommRing R] [Fintype R] [Nontrivial R], NguyenTanUnitaryCayleyTarget.IsFrobenius R →
     ∀ U : Subgroup Rˣ, -1 ∈ U → (NguyenTanUnitaryCayleyTarget.unitaryCayley R U).Connected → (NguyenTanUnitaryCayleyTarget.unitaryCayley R U)ᶜ.Connected →
       (NguyenTanUnitaryCayleyTarget.IsPrimeGraph (NguyenTanUnitaryCayleyTarget.unitaryCayley R U) ↔ ¬ NguyenTanUnitaryCayleyTarget.HasZeroEigenvalue (NguyenTanUnitaryCayleyTarget.unitaryCayley R U))
