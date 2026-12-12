@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a nonzero finite commutative Frobenius ring",
+      "id": "ring-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] [Fintype R] [Nontrivial R], NguyenTanUnitaryCayleyTarget.IsFrobenius R →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Frobenius hypothesis means that $R$ is a $\\mathbb{Z}/n\\mathbb{Z}$-algebra for some positive integer $n$ and has a $\\mathbb{Z}/n\\mathbb{Z}$-linear functional $\\psi:R\\to\\mathbb{Z}/n\\mathbb{Z}$ whose kernel contains no nonzero ideal of $R$.",
+      "id": "frobenius-functional",
+      "lean_fragment": "def NguyenTanUnitaryCayleyTarget.IsFrobenius (R : Type*) [CommRing R] : Prop :=\n  ∃ n : ℕ, (n : R) = 0 ∧ ∃ ψ : R →+ ZMod n, ∀ I : Ideal R, (∀ x ∈ I, ψ x = 0) → I = ⊥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R$ be a nonzero finite commutative Frobenius ring and $U$ a subgroup of $R^\\times$ containing $-1$. Form the simple graph $G=\\Gamma(R,U)$ on $R$ by joining distinct $a,b$ exactly when $a-b$ is a unit in $U$.",
+      "id": "unit-subgroup-and-adjacency",
+      "lean_fragment": "def NguyenTanUnitaryCayleyTarget.unitaryCayley (R : Type*) [CommRing R] (U : Subgroup Rˣ) : SimpleGraph R :=\n  SimpleGraph.fromRel fun a b => ∃ u ∈ U, a - b = (u : R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose both $G$ and its complement are connected.",
+      "id": "graph-and-complement-connectivity",
+      "lean_fragment": "    ∀ U : Subgroup Rˣ, -1 ∈ U → (NguyenTanUnitaryCayleyTarget.unitaryCayley R U).Connected → (NguyenTanUnitaryCayleyTarget.unitaryCayley R U)ᶜ.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $X$ is homogeneous if every vertex outside $X$ is adjacent to all of $X$ or to none of $X$. The graph is prime if no homogeneous set satisfies $2\\le |X|<|R|$.",
+      "id": "homogeneous-sets-and-primeness",
+      "lean_fragment": "/-- Each outside vertex is adjacent to every member of X or to none. -/\ndef NguyenTanUnitaryCayleyTarget.IsHomogeneousSet {V : Type*} (G : SimpleGraph V) (X : Set V) : Prop :=\n  ∀ v ∉ X, (∀ x ∈ X, G.Adj v x) ∨ (∀ x ∈ X, ¬ G.Adj v x)\n\n/-- A homogeneous set is trivial if it has at most one vertex or is the full vertex set. -/\ndef NguyenTanUnitaryCayleyTarget.IsPrimeGraph {V : Type*} [Fintype V] (G : SimpleGraph V) : Prop :=\n  ∀ X : Finset V, NguyenTanUnitaryCayleyTarget.IsHomogeneousSet G (X : Set V) → X.card < 2 ∨ X.card = Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The eigenvalue condition means that the adjacency matrix has trivial kernel over $\\mathbb{C}$.",
+      "id": "zero-adjacency-eigenvalue",
+      "lean_fragment": "def NguyenTanUnitaryCayleyTarget.HasZeroEigenvalue {V : Type*} [Fintype V] (G : SimpleGraph V) : Prop :=\n  ∃ v : V → ℂ, v ≠ 0 ∧ (G.adjMatrix ℂ).mulVec v = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A_G$ for the adjacency matrix of $G$. Must the following equivalence hold for every such $R$ and $U$?\n\n$$\nG\\text{ is prime}\\quad\\Longleftrightarrow\\quad 0\\notin\\operatorname{Spec}(A_G).\n$$",
+      "id": "affirmative-universal-equivalence",
+      "lean_fragment": "/-- Question 4.17 in affirmative form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] [Fintype R] [Nontrivial R], NguyenTanUnitaryCayleyTarget.IsFrobenius R →\n    ∀ U : Subgroup Rˣ, -1 ∈ U → (NguyenTanUnitaryCayleyTarget.unitaryCayley R U).Connected → (NguyenTanUnitaryCayleyTarget.unitaryCayley R U)ᶜ.Connected →\n      (NguyenTanUnitaryCayleyTarget.IsPrimeGraph (NguyenTanUnitaryCayleyTarget.unitaryCayley R U) ↔ ¬ NguyenTanUnitaryCayleyTarget.HasZeroEigenvalue (NguyenTanUnitaryCayleyTarget.unitaryCayley R U))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b4b87bc38f0eadd84611ce2e3414960237493c4",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over nonzero finite commutative Frobenius rings and their unit subgroups containing negative one. It preserves connectivity of the graph and its complement and asks for the full equivalence between primeness and absence of a zero adjacency eigenvalue.",
+      "credit": "Tung T. Nguyen and Nguyễn Duy Tân posed Question Four dot Seventeen. They credit earlier joint work on prime Cayley graphs with the implication from absence of a zero eigenvalue to primeness. TrureTuring constructs a counterexample to the converse over a nonzero group algebra.",
+      "motivation": "The question asks whether invertibility of the adjacency matrix characterizes primeness in this class of finite Cayley graphs. The posing paper gives the implication from invertibility to primeness and establishes the converse in several special cases.",
+      "statement": "Let $R$ be a nonzero finite commutative Frobenius ring and $U$ a subgroup of $R^\\times$ containing $-1$. Form the simple graph $G=\\Gamma(R,U)$ on $R$ by joining distinct $a,b$ exactly when $a-b$ is a unit in $U$. Suppose both $G$ and its complement are connected. Write $A_G$ for the adjacency matrix of $G$. Must the following equivalence hold for every such $R$ and $U$?\n\n$$\nG\\text{ is prime}\\quad\\Longleftrightarrow\\quad 0\\notin\\operatorname{Spec}(A_G).\n$$",
+      "title": "Nguyen–Tân Question 4.17 on primeness and the zero eigenvalue of U-unitary Cayley graphs"
+    },
+    "zh": {
+      "contribution": "形式命题量化于非零有限交换 Frobenius 环及其含负一的单位子群，保留图与补图均连通的假设，并完整表述素性与无零邻接特征值的双向等价。",
+      "credit": "Tung T. Nguyen 和 Nguyễn Duy Tân 提出问题四点一七。论文将无零特征值推出素性的方向追溯到他们参与的早期合著工作。TrureTuring 在非零群代数上构造了否证反向蕴含的反例。",
+      "motivation": "原题考察邻接矩阵的可逆性是否足以刻画这类有限凯莱图的素性。论文给出由可逆性推出素性的方向，并在若干特例中建立了反向蕴含。",
+      "statement": "设 $R$ 是非零有限交换 Frobenius 环，$U$ 是单位群 $R^\\times$ 中含有 $-1$ 的子群。在顶点集 $R$ 上构造简单图 $G=\\Gamma(R,U)$，其中不同顶点 $a,b$ 相邻当且仅当 $a-b$ 是 $U$ 中的单位。设 $G$ 和它的补图均连通。记 $G$ 的邻接矩阵为 $A_G$。对所有满足这些条件的 $R$ 和 $U$，下述等价关系是否成立？\n\n$$\nG\\text{ 是素图}\\quad\\Longleftrightarrow\\quad 0\\notin\\operatorname{Spec}(A_G).\n$$",
+      "title": "U-酉凯莱图的素性与零特征值（Nguyen–Tân 问题 4.17）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033800-F4DF-NguyenTanUnitaryCayleyPrimeZeroEigenvalue",
+  "review_scope": {
+    "boundary_cases": "The nonzero connection set convention rules out the zero ring. Homogeneous sets of size zero or one and the entire carrier are allowed. The modulus zero supplies no Frobenius witness for a nonzero finite ring because its integer-valued additive functional must vanish.",
+    "correspondence": {
+      "conclusion": "The affirmative conclusion is that the graph is prime exactly when zero does not occur as an adjacency eigenvalue.",
+      "correspondence": "The Lean binders encode the domain and both connectivity premises, and the five graph and ring definitions identify the predicates appearing in the full biconditional.",
+      "definitions": "The source difference condition defines adjacency on ring elements, and the source homogeneous-set criterion defines primeness. Frobenius nondegeneracy and absence of a zero adjacency eigenvalue use the ideal condition and the trivial complex kernel respectively.",
+      "hypotheses": "The ring is nonzero, finite, commutative and Frobenius. Its unit subgroup contains negative one. Both the graph formed from this subgroup and its complement are connected.",
+      "reviewer": "site-review-AX6dpZBOYFLcLtgwOTgHRGgJShIG_f8iAqXphY2jObk",
+      "scope": "The target is the whole original question on page 19, with the conventions on pages 5, 7, 10 and 12. It ranges over every eligible unit subgroup of each eligible ring.",
+      "source_statement": "Question Four dot Seventeen on page 19 of Nguyen and Tân’s paper asks for a full equivalence for the connected and anti-connected U-unitary Cayley graph in the setting of the preceding sections."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite rings, subgroups of units, ideals, additive homomorphisms, simple graphs and adjacency matrices. The proof of the original question or its negation is outside this source review.",
+    "domains": "A finite ring can be represented by a small carrier and the ring and graph properties transport across such a relabeling. Vertices are ring elements, homogeneous sets are finite vertex subsets, and the adjacency matrix acts on complex vectors indexed by the vertices.",
+    "nonvacuity": "The group algebra over the field with two elements on a cyclic group of order four, with the subgroup of basis units, satisfies the ring, subgroup, graph connectivity and complement connectivity premises.",
+    "preparer": "site-publication-0b4b87bc38f0eadd84611ce2e3414960237493c4",
+    "reviewer": "site-review-AX6dpZBOYFLcLtgwOTgHRGgJShIG_f8iAqXphY2jObk",
+    "source_sha256": "019de5c8f73fd03611eff857aff1cf504ac8c378365774b02e59167632f7ab85",
+    "target_digest": "e69a77848ae0890d795029104990850eb4d30099604626dd68705291b2613a44"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tung T. Nguyen",
+      "Nguyễn Duy Tân"
+    ],
+    "locator": "arXiv:2508.10348v1. Section Four, subsection Three, Question Four dot Seventeen, page 19 in print and PDF. The graph and ring conventions appear on pages 5, 7, 10 and 12.",
+    "path": "README.md",
+    "prior_credit": "Tung T. Nguyen and Nguyễn Duy Tân posed this question. Their paper credits earlier joint work on prime Cayley graphs with the implication from absence of a zero eigenvalue to primeness and gives several special cases. Trureturing constructs a connected prime graph with connected complement and a zero adjacency eigenvalue from a nonzero group algebra, refuting the equivalence.",
+    "revision": "0b4b87bc38f0eadd84611ce2e3414960237493c4",
+    "sha256": "019de5c8f73fd03611eff857aff1cf504ac8c378365774b02e59167632f7ab85"
+  },
+  "source_digest": "019de5c8f73fd03611eff857aff1cf504ac8c378365774b02e59167632f7ab85",
+  "sources": {
+    "README.md": {
+      "sha256": "019de5c8f73fd03611eff857aff1cf504ac8c378365774b02e59167632f7ab85"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Classical SimpleGraph\n\n/-- An additive functional with no nonzero ideal in its kernel. -/\ndef NguyenTanUnitaryCayleyTarget.IsFrobenius (R : Type*) [CommRing R] : Prop :=\n  ∃ n : ℕ, (n : R) = 0 ∧ ∃ ψ : R →+ ZMod n, ∀ I : Ideal R, (∀ x ∈ I, ψ x = 0) → I = ⊥\n\n/-- The Cayley graph on the additive group with connection set given by the units in U. -/\ndef NguyenTanUnitaryCayleyTarget.unitaryCayley (R : Type*) [CommRing R] (U : Subgroup Rˣ) : SimpleGraph R :=\n  SimpleGraph.fromRel fun a b => ∃ u ∈ U, a - b = (u : R)\n\n/-- Each outside vertex is adjacent to every member of X or to none. -/\ndef NguyenTanUnitaryCayleyTarget.IsHomogeneousSet {V : Type*} (G : SimpleGraph V) (X : Set V) : Prop :=\n  ∀ v ∉ X, (∀ x ∈ X, G.Adj v x) ∨ (∀ x ∈ X, ¬ G.Adj v x)\n\n/-- A homogeneous set is trivial if it has at most one vertex or is the full vertex set. -/\ndef NguyenTanUnitaryCayleyTarget.IsPrimeGraph {V : Type*} [Fintype V] (G : SimpleGraph V) : Prop :=\n  ∀ X : Finset V, NguyenTanUnitaryCayleyTarget.IsHomogeneousSet G (X : Set V) → X.card < 2 ∨ X.card = Fintype.card V\n\n/-- The complex adjacency matrix has a nonzero vector in its kernel. -/\ndef NguyenTanUnitaryCayleyTarget.HasZeroEigenvalue {V : Type*} [Fintype V] (G : SimpleGraph V) : Prop :=\n  ∃ v : V → ℂ, v ≠ 0 ∧ (G.adjMatrix ℂ).mulVec v = 0\n\n/-- Question 4.17 in affirmative form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] [Fintype R] [Nontrivial R], NguyenTanUnitaryCayleyTarget.IsFrobenius R →\n    ∀ U : Subgroup Rˣ, -1 ∈ U → (NguyenTanUnitaryCayleyTarget.unitaryCayley R U).Connected → (NguyenTanUnitaryCayleyTarget.unitaryCayley R U)ᶜ.Connected →\n      (NguyenTanUnitaryCayleyTarget.IsPrimeGraph (NguyenTanUnitaryCayleyTarget.unitaryCayley R U) ↔ ¬ NguyenTanUnitaryCayleyTarget.HasZeroEigenvalue (NguyenTanUnitaryCayleyTarget.unitaryCayley R U))\n",
+    "state": "preparing",
+    "target_digest": "e69a77848ae0890d795029104990850eb4d30099604626dd68705291b2613a44"
+  },
+  "target_id": "proposition"
+}
