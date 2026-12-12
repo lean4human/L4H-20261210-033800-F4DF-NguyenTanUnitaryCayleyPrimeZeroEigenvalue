@@ -24,6 +24,30 @@
           "value": "这一问题考察邻接矩阵的可逆性是否能判别这类有限凯莱图的素性。"
         }
       },
+      "review": {
+        "boundary_cases": "The nonzero connection set convention rules out the zero ring. Homogeneous sets of size zero or one and the entire carrier are allowed. The modulus zero supplies no Frobenius witness for a nonzero finite ring because its integer-valued additive functional must vanish.",
+        "correspondence": {
+          "conclusion": "The affirmative conclusion is that the graph is prime exactly when zero does not occur as an adjacency eigenvalue.",
+          "correspondence": "The Lean binders encode the domain and both connectivity premises, and the five graph and ring definitions identify the predicates appearing in the full biconditional.",
+          "definitions": "The source difference condition defines adjacency on ring elements, and the source homogeneous-set criterion defines primeness. Frobenius nondegeneracy and absence of a zero adjacency eigenvalue use the ideal condition and the trivial complex kernel respectively.",
+          "hypotheses": "The ring is nonzero, finite, commutative and Frobenius. Its unit subgroup contains negative one. Both the graph formed from this subgroup and its complement are connected.",
+          "reviewer": "site-review-AX6dpZBOYFLcLtgwOTgHRGgJShIG_f8iAqXphY2jObk",
+          "scope": "The target is the whole original question on page 19, with the conventions on pages 5, 7, 10 and 12. It ranges over every eligible unit subgroup of each eligible ring.",
+          "source_statement": "Question Four dot Seventeen on page 19 of Nguyen and Tân’s paper asks for a full equivalence for the connected and anti-connected U-unitary Cayley graph in the setting of the preceding sections."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite rings, subgroups of units, ideals, additive homomorphisms, simple graphs and adjacency matrices. The proof of the original question or its negation is outside this source review.",
+        "domains": "A finite ring can be represented by a small carrier and the ring and graph properties transport across such a relabeling. Vertices are ring elements, homogeneous sets are finite vertex subsets, and the adjacency matrix acts on complex vectors indexed by the vertices.",
+        "evidence": {
+          "audit_sha256": "145f8ed510815b626eb62d9e728749ec0663913e96bdcc610ff189805d86cd44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bfe46dbd394ea4ac96b7f804c2701eefabc02026a50484f9aaad1641befbce57"
+        },
+        "nonvacuity": "The group algebra over the field with two elements on a cyclic group of order four, with the subgroup of basis units, satisfies the ring, subgroup, graph connectivity and complement connectivity premises.",
+        "preparer": "site-publication-0b4b87bc38f0eadd84611ce2e3414960237493c4",
+        "reviewer": "site-review-AX6dpZBOYFLcLtgwOTgHRGgJShIG_f8iAqXphY2jObk",
+        "source_sha256": "019de5c8f73fd03611eff857aff1cf504ac8c378365774b02e59167632f7ab85",
+        "target_digest": "e69a77848ae0890d795029104990850eb4d30099604626dd68705291b2613a44"
+      },
       "source": {
         "authors": [
           "Tung T. Nguyen",
@@ -35,7 +59,7 @@
         "revision": "0b4b87bc38f0eadd84611ce2e3414960237493c4",
         "sha256": "019de5c8f73fd03611eff857aff1cf504ac8c378365774b02e59167632f7ab85"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e69a77848ae0890d795029104990850eb4d30099604626dd68705291b2613a44"
     }
   }
