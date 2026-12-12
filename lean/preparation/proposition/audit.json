@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero ring would otherwise yield a singleton Cayley graph and singleton complement that are both connected. Its adjacency matrix would be zero. Nontrivial excludes precisely that ring case.",
+      "clause": "ring-domain",
+      "conclusion": "The ring restriction applies to the full equivalence for every later choice of the unit subgroup with both connectivity hypotheses.",
+      "definitions": "CommRing is a commutative ring with identity. Fintype records the finite carrier and Nontrivial supplies two distinct elements, equivalently zero and one are distinct in a ring.",
+      "dependencies": "The nonzero condition follows from the general Cayley convention on page 5 and its ring version on page 7. Lean expresses it with the Mathlib Nontrivial typeclass.",
+      "hypotheses": "The source connection set excludes zero and the unit subgroup contains one. The zero ring would put zero in the connection set, so the source conventions require a nonzero ring.",
+      "nonvacuity": "The group algebra over the field with two elements on the cyclic group of order four is a nonzero finite commutative ring in this domain.",
+      "quantifiers": "The universal quantifier takes an arbitrary ring carrier with its commutative ring, finite enumeration and nontriviality instances, before the Frobenius premise is supplied.",
+      "scope_and_credit": "This clause restores the source domain of Nguyen and Tân’s Question Four dot Seventeen. The proof of the equivalence or its negation is a separate obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At modulus zero the codomain is the torsion-free additive group of the integers. A map from the finite additive group vanishes there, putting the whole nonzero ring ideal in the kernel. Thus the zero modulus cannot satisfy the predicate on this domain.",
+      "clause": "frobenius-functional",
+      "conclusion": "The translated predicate supplies the Frobenius assumption before the graph is tested for either side of the proposed equivalence.",
+      "definitions": "For a positive modulus, its natural cast vanishing in the ring induces the residue ring algebra structure. Additivity makes the functional linear for its residue scalars.",
+      "dependencies": "The algebra and functional are defined in Section Four, subsection One, page 12. The Lean statement uses Mathlib residue rings, additive homomorphisms and ideals.",
+      "hypotheses": "The source uses a positive modulus and a functional whose kernel contains no nonzero ideal. Lean uses the vanishing natural cast and rules out every nonzero ideal in the additive kernel.",
+      "nonvacuity": "The archived group algebra witness uses modulus two and coefficient at the identity as a functional. It satisfies the no-nonzero-ideal condition.",
+      "quantifiers": "There exists a modulus and an additive functional for the ring. Every ideal on which the functional vanishes at every element is then forced to be the zero ideal.",
+      "scope_and_credit": "This is the definition in the posing paper. It introduces the ring hypothesis for the full question, including the same nondegeneracy condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A unit in a nonzero ring cannot be zero. The definition thus excludes loops both through the source connection set condition and through the simple graph constructor.",
+      "clause": "unit-subgroup-and-adjacency",
+      "conclusion": "The graph in the equivalence has precisely the edges between distinct vertices whose difference is a unit belonging to the chosen subgroup.",
+      "definitions": "The vertices are ring elements. The constructor fromRel forms a simple graph from the difference relation, and carries adjacency of distinct vertices.",
+      "dependencies": "The source defines Cayley adjacency on page 5 and introduces the unit subgroup convention on page 7. The subgroup quantifier and negative one hypothesis also appear in the final Lean target.",
+      "hypotheses": "The subgroup contains negative one, so negating each unit in it stays in the subgroup. A difference in the reverse order therefore gives the same adjacency condition.",
+      "nonvacuity": "The subgroup of basis units in the archived characteristic two group algebra contains negative one, which equals the identity in that ring.",
+      "quantifiers": "The main target takes every subgroup of the unit group containing negative one. At fixed vertices the adjacency relation asks for a unit in that subgroup with the stated difference.",
+      "scope_and_credit": "The graph is the U-unitary Cayley graph from the original external question. The paper discusses more general connection sets elsewhere.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero ring is already excluded by the ring binder. A nonzero ring that yields a complete graph fails complement connectivity because its complement has multiple isolated vertices.",
+      "clause": "graph-and-complement-connectivity",
+      "conclusion": "The two connectivity premises jointly restrict both directions of Question Four dot Seventeen.",
+      "definitions": "Connected means connected by graph walks. Complement connectivity is the corresponding condition on the simple graph complement, whose edges are distinct nonadjacent pairs.",
+      "dependencies": "The paper explicitly defines anti-connected on page 10 and repeats both requirements in Question Four dot Seventeen on page 19.",
+      "hypotheses": "Both the very same Cayley graph and its complement must be connected. The subgroup, its membership assumption and the two connectedness conditions occur in the same binder sequence.",
+      "nonvacuity": "The archived four-dimensional binary cube and its complement are both connected. They meet both premises in the original domain.",
+      "quantifiers": "For each eligible ring and subgroup, Lean assumes two connectivity facts before asking for the same equivalence on their graph.",
+      "scope_and_credit": "This clause records both of the hypotheses asked for by Nguyen and Tân and leaves them in force even when a witness addresses only one implication of the equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and singleton sets satisfy the size exception. The whole carrier has no outside vertices and is covered by the full-cardinality exception.",
+      "clause": "homogeneous-sets-and-primeness",
+      "conclusion": "The left-hand side says that the graph has no homogeneous vertex set with cardinality at least two and strictly less than the total number of vertices.",
+      "definitions": "Finsets represent all subsets of the finite carrier. The cardinality of a homogeneous finset must be below two or equal to the cardinality of the vertex type.",
+      "dependencies": "Section Three, subsection Three, page 10, gives the homogeneous-set condition, the trivial sizes and the definition of primeness.",
+      "hypotheses": "The vertex-by-vertex condition in both translations agrees with the disjunction inside the quantifier over exterior vertices in Lean.",
+      "nonvacuity": "The archived four-dimensional binary cube is a sixteen-vertex prime graph satisfying the two connectivity premises, giving a case where the primeness side holds.",
+      "quantifiers": "Every finite vertex set is tested for homogeneity. For each exterior vertex separately, all its adjacencies to the set must hold or they must all fail.",
+      "scope_and_credit": "The graph notion is the one used by Nguyen and Tân in their question. It concerns homogeneous vertex sets in the Cayley graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is always in the kernel and is excluded as a witness. Diagonal entries of the adjacency matrix vanish for this simple graph.",
+      "clause": "zero-adjacency-eigenvalue",
+      "conclusion": "Negating the existence of a nonzero vector in the kernel gives the source condition that zero is absent from the adjacency spectrum.",
+      "definitions": "The adjacency operator is the complex adjacency matrix acting by matrix-vector multiplication. Its zero eigenspace is its kernel.",
+      "dependencies": "The question on page 19 uses the adjacency spectrum of the Cayley graph. Lean uses Mathlib adjacency matrices and matrix-vector multiplication.",
+      "hypotheses": "The graph and its finite vertex index set determine the matrix. Taking complex scalars states the spectral convention explicitly.",
+      "nonvacuity": "The fixed group algebra counterexample has a zero adjacency eigenvalue. The paper also gives cases whose adjacency matrices have no zero eigenvalue.",
+      "quantifiers": "The positive zero-eigenvalue predicate quantifies over complex vectors indexed by vertices. A witness must be nonzero and the adjacency matrix must send it to zero.",
+      "scope_and_credit": "The absence of the zero eigenvalue is the right-hand side of the original question. The pinned counterexample realizes its failure in a prime graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proper-set inequalities and exclusion of the zero ring are in force throughout. The paper’s full-unit-subgroup and other special cases do not restrict the universal subgroup binder.",
+      "clause": "affirmative-universal-equivalence",
+      "conclusion": "The affirmative target is primeness if and only if zero is absent from the adjacency spectrum. A prime graph with a zero eigenvalue falsifies the implication from primeness to spectral absence.",
+      "definitions": "The left side uses primeness defined by homogeneous sets. The right side negates the existence of a nonzero complex adjacency-kernel vector.",
+      "dependencies": "Question Four dot Seventeen on page 19 poses the full equivalence. The source proof of the implication to primeness uses its ideal obstruction and Proposition Four dot Sixteen.",
+      "hypotheses": "The ring is finite, nonzero, commutative and Frobenius. The subgroup contains negative one and the associated graph and complement are connected.",
+      "nonvacuity": "The archived nonzero group algebra gives an admissible pair for every premise, with a prime graph and a zero adjacency eigenvalue.",
+      "quantifiers": "For each ring and each eligible unit subgroup under all the named hypotheses, the target asks for a single biconditional. Both implications must hold for that pair.",
+      "scope_and_credit": "Tung T. Nguyen and Nguyễn Duy Tân pose the question and acknowledge their earlier coauthored work for the established direction. TrureTuring supplies the later counterexample to the converse.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bfe46dbd394ea4ac96b7f804c2701eefabc02026a50484f9aaad1641befbce57",
+  "repository": "lean4human/L4H-20261210-033800-F4DF-NguyenTanUnitaryCayleyPrimeZeroEigenvalue",
+  "reviewer_operation": "site-review-AX6dpZBOYFLcLtgwOTgHRGgJShIG_f8iAqXphY2jObk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement is the entire biconditional of Question Four dot Seventeen, explicitly posed on page 19 of Nguyen and Tân’s original paper. Sections Two and Three define the Cayley graph, exclude zero from the connection set, require negative one in the unit subgroup, and specify homogeneity, primeness and complement connectivity. Section Four supplies the finite commutative Frobenius setting. The frozen Lean target includes every hypothesis and both implications. The posing paper establishes one direction and special cases, and the later TrureTuring nonzero group algebra witness addresses the full question.",
+  "source_digest": "019de5c8f73fd03611eff857aff1cf504ac8c378365774b02e59167632f7ab85",
+  "target_id": "proposition"
+}
