@@ -465,7 +465,7 @@ private lemma even_cyclic_family (d : ℕ) [NeZero d] (hd : 4 ≤ d) (he : Even 
   · simpa using he
 
 /-- The four-dimensional binary cube refutes the equivalence in Question 4.17. -/
-theorem wishpool_solution : ¬ wishpool_target_prop := by
+theorem wishpool_disproof : ¬ wishpool_target_prop := by
   classical
   intro h
   letI : Fact (1 < (2 : ℕ)) := ⟨by decide⟩
